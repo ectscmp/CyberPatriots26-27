@@ -1,0 +1,83 @@
+team password:
+3CTS_t3@mp@$$w0rd!!
+
+ensure you configure things in the update manager before anything
+
+disable FTP service:
+sudo systemctl stop vsftpd
+sudo apt purge vsftpd
+sudo apt autoremove
+
+install gedit and remove rootlogin with ssh:
+sudo apt install -y gedit
+gedit admin:///etc/ssh/sshd_config
+Change PermitRootLogin yes to PermitRootLogin no
+
+change password requirements:
+sudo gedit /etc/security/pwquality.conf
+
+set user password age in days (EX: 60 days):
+sudo chage -M 60 username
+
+rules for chage:
+-m MIN_DAYS	Specifies how many days the user must wait after changing their password. If 0 is specified, the user can change the password at any time.
+-M MAX_DAYS	Specifies how many days the user can use their password. After this period, the user will need to change their password.
+-d LAST_DAY	Specifies the date of the user's last password change. The date must be specified in the format YYYY-MM-DD.
+-I INACTIVE	Specifies when the account will get disabled after the user's password expires. After this period, the account will be disabled automatically.
+-E EXPIRE	Specifies the date the account will expire. The date must be specified in the format YYYY-MM-DD. After this date, the user cannot log in to the account.
+-W WARN	Specifies how many days in advance the user will get alerted before the password expires.
+-l	Lists the user's password and account information.
+
+manage packages with:
+sudo apt install stacer
+
+make user change password on next login:
+sudo passwd --expire username
+
+lock root account:
+sudo passwd -l root
+
+common ufw ports:
+22   SSH
+80   HTTP website
+443  HTTPS website
+21   FTP
+445  SMB/Samba
+53   DNS server
+
+dont allow every port
+dont block required services
+if using SSH remotely, allow it before enabling UFW
+dont disable IPv6 blindly
+
+Type	       Tells / Appearance	            Decoding Method
+Base64	        Letters, numbers, +, /, ends in =    base64 -d
+Base32	        A-Z and 2-7, often ends in =	     base32 -d
+Hexadecimal	0-9, A-F, pairs of characters	     xxd -r -p
+Binary	        Only 0s and 1s, groups of 8	     Binary to ASCII
+URL Encoding	%20, %2F, %3A	                     URL decode
+ASCII Decimal	Numbers separated by spaces	     Decimal to ASCII
+ROT13	        Random-looking letters	             tr 'A-Za-z' 'N-ZA-Mn-za-m'
+Caesar	        Alphabetically shifted letters	     Try shifts 1-25
+Atbash	        Reversed alphabet	             A=Z, B=Y, C=X
+Vigenère	Random letters, uses a keyword	     Vigenère decoder
+Morse	        Dots and dashes	                     Morse decoder
+Bacon	        Groups of 5 using two symbols	     Bacon decoder
+Polybius	Pairs of numbers 1-5	             Polybius decoder
+Rail Fence	Rearranged letters	             Rail Fence decoder
+XOR	        Hex or binary, often needs a key     XOR decoder
+ROT47	        Shifted letters, numbers and symbols ROT47 decoder
+
+Hash Identification
+Hash	        Typical Appearance
+MD5	        32 hexadecimal characters
+SHA-1	        40 hexadecimal characters
+SHA-256	        64 hexadecimal characters
+SHA-512	        128 hexadecimal characters
+bcrypt	        $2a$, $2b$, $2y$
+Linux SHA-256	$5$
+Linux SHA-512	$6$
+yescrypt	$y$
+
+To see current cron jobs:
+sudo crontab -l
